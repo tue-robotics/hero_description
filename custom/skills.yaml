@@ -12,6 +12,14 @@ skills:
 
     arm_center:
         joint_names: ['arm_lift_joint', 'arm_flex_joint', 'arm_roll_joint', 'wrist_flex_joint', 'wrist_roll_joint' ]
+        # Checking that the gripper holds an object (action_server facts.check_holding): the gripper opening
+        # (hand_motor_joint) when closed on nothing, how much more open means something is between the fingers, and
+        # the least weight a grasp adds at the wrist. closed_empty_position is the active grasp detector's
+        # minimum_position; measure it on HERO (close the empty gripper, read hand_motor_joint) and update it.
+        grasp_check:
+            closed_empty_position: -0.82
+            min_opening_above_closed: 0.05
+            min_load_newton: 0.5
         default_configurations:
             reset:             [0.01, 0.0, -1.57, -1.57, 0.0]
             show_gripper:      [0.01, 0.0, 0.0, -1.57, 0.0]
